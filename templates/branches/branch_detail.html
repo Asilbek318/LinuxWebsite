@@ -1,0 +1,157 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ branch.name }} - Linux Ta'lim{% endblock %}
+
+{% block extra_css %}
+<style>
+    .branch-header {
+        background: var(--gradient);
+        padding: 120px 0 100px;
+        position: relative;
+    }
+    
+    .branch-header::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    
+    .branch-header h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: white;
+        position: relative;
+    }
+    
+    .info-card {
+        background: white;
+        border-radius: 24px;
+        padding: 40px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        margin-top: -80px;
+        position: relative;
+        z-index: 10;
+    }
+    
+    .info-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 25px;
+    }
+    
+    .info-icon {
+        width: 50px;
+        height: 50px;
+        background: var(--gradient);
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        margin-right: 20px;
+        flex-shrink: 0;
+    }
+    
+    .info-content h5 {
+        font-weight: 600;
+        color: var(--dark);
+        margin-bottom: 5px;
+    }
+    
+    .info-content p {
+        color: var(--gray);
+        margin: 0;
+    }
+    
+    .map-container {
+        border-radius: 20px;
+        overflow: hidden;
+        height: 400px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
+    
+    .map-container iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="branch-header">
+    <div class="container">
+        <nav class="breadcrumb-custom mb-3" data-aos="fade-down" style="position: relative;">
+            <a href="{% url 'home' %}" style="color: rgba(255,255,255,0.8); text-decoration: none;">Bosh sahifa</a>
+            <span class="mx-2 text-white-50">/</span>
+            <a href="{% url 'branch_list' %}" style="color: rgba(255,255,255,0.8); text-decoration: none;">Filiallar</a>
+            <span class="mx-2 text-white-50">/</span>
+            <span class="text-white">{{ branch.name }}</span>
+        </nav>
+        <h1 data-aos="fade-up">{{ branch.name }}</h1>
+    </div>
+</section>
+
+<section class="section" style="padding-top: 0;">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6" data-aos="fade-up">
+                <div class="info-card">
+                    <h3 style="font-weight: 700; margin-bottom: 30px;">
+                        <i class="fas fa-info-circle text-primary me-2"></i> Filial ma'lumotlari
+                    </h3>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="info-content">
+                            <h5>Manzil</h5>
+                            <p>{{ branch.address }}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="info-content">
+                            <h5>Telefon</h5>
+                            <p>{{ branch.phone }}</p>
+                        </div>
+                    </div>
+                    
+                    {% if branch.working_hours %}
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="info-content">
+                            <h5>Ish vaqti</h5>
+                            <p>{{ branch.working_hours }}</p>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <a href="{% url 'registration' %}" class="btn-primary-custom w-100 text-center d-block mt-4">
+                        <i class="fas fa-user-plus me-2"></i>Ro'yxatdan o'tish
+                    </a>
+                </div>
+            </div>
+            
+            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                {% if branch.image %}
+                <img src="{{ branch.image.url }}" alt="{{ branch.name }}" class="img-fluid rounded-4 mb-4" style="box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+                {% endif %}
+                
+                {% if branch.map_embed %}
+                <div class="map-container">
+                    {{ branch.map_embed|safe }}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

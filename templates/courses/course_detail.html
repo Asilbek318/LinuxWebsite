@@ -1,0 +1,239 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ course.title }} - Linux Ta'lim{% endblock %}
+
+{% block extra_css %}
+<style>
+    .course-header {
+        background: var(--gradient);
+        padding: 120px 0 100px;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .course-header::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    
+    .breadcrumb-custom a { color: rgba(255,255,255,0.8); text-decoration: none; }
+    .breadcrumb-custom a:hover { color: white; }
+    
+    .course-header h1 { font-size: 2.5rem; font-weight: 800; color: white; margin-bottom: 20px; position: relative; }
+    
+    .course-header-meta { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 25px; position: relative; }
+    .course-header-meta span { display: inline-flex; align-items: center; color: rgba(255,255,255,0.9); font-size: 0.95rem; }
+    .course-header-meta i { margin-right: 8px; }
+    
+    .course-sidebar { position: sticky; top: 100px; }
+    
+    .price-card {
+        background: white;
+        border-radius: 24px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        overflow: hidden;
+        margin-top: -150px;
+        position: relative;
+        z-index: 10;
+    }
+    
+    .price-card-image { height: 200px; overflow: hidden; }
+    .price-card-image img { width: 100%; height: 100%; object-fit: cover; }
+    .price-card-body { padding: 30px; }
+    
+    .price-value {
+        font-size: 2.5rem;
+        font-weight: 800;
+        background: var(--gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 20px;
+    }
+    
+    .price-features { list-style: none; padding: 0; margin: 0 0 25px; }
+    .price-features li { padding: 12px 0; border-bottom: 1px solid #f1f5f9; display: flex; align-items: center; color: var(--gray); }
+    .price-features li:last-child { border-bottom: none; }
+    .price-features li i {
+        width: 35px; height: 35px;
+        background: rgba(99, 102, 241, 0.1);
+        border-radius: 10px;
+        display: flex; align-items: center; justify-content: center;
+        color: var(--primary);
+        margin-right: 15px;
+    }
+    
+    .course-content-section {
+        background: white;
+        border-radius: 24px;
+        padding: 40px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        margin-bottom: 30px;
+    }
+    
+    .course-content-section h3 {
+        font-size: 1.5rem; font-weight: 700; margin-bottom: 25px; color: var(--dark);
+        display: flex; align-items: center;
+    }
+    
+    .course-content-section h3 i {
+        width: 45px; height: 45px;
+        background: var(--gradient);
+        border-radius: 12px;
+        display: flex; align-items: center; justify-content: center;
+        color: white; margin-right: 15px;
+    }
+    
+    .lesson-item {
+        display: flex; align-items: center; padding: 20px;
+        background: #f8fafc; border-radius: 16px; margin-bottom: 15px;
+        transition: all 0.3s ease;
+    }
+    
+    .lesson-item:hover { background: #f1f5f9; transform: translateX(5px); }
+    
+    .lesson-number {
+        width: 45px; height: 45px;
+        background: var(--gradient);
+        border-radius: 12px;
+        display: flex; align-items: center; justify-content: center;
+        color: white; font-weight: 700; margin-right: 20px;
+    }
+    
+    .lesson-title { font-weight: 600; color: var(--dark); margin-bottom: 5px; }
+    .lesson-duration { font-size: 0.9rem; color: var(--gray); }
+    
+    .related-course {
+        background: white; border-radius: 16px; overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+    }
+    .related-course:hover { transform: translateY(-5px); }
+    .related-course img { height: 120px; object-fit: cover; }
+    .related-course-body { padding: 15px; }
+    .related-course-title { font-weight: 600; color: var(--dark); font-size: 0.95rem; }
+    .related-course-price { color: var(--primary); font-weight: 700; }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="course-header">
+    <div class="container">
+        <div data-aos="fade-up" style="position: relative;">
+            <nav class="breadcrumb-custom mb-3">
+                <a href="{% url 'home' %}">Bosh sahifa</a>
+                <span class="mx-2 text-white-50">/</span>
+                <a href="{% url 'course_list' %}">Kurslar</a>
+                <span class="mx-2 text-white-50">/</span>
+                <span class="text-white">{{ course.title }}</span>
+            </nav>
+            
+            <h1>{{ course.title }}</h1>
+            
+            <div class="course-header-meta">
+                <span><i class="fas fa-folder"></i> {{ course.category.name }}</span>
+                <span><i class="fas fa-clock"></i> {{ course.duration }}</span>
+                <span><i class="fas fa-signal"></i> {{ course.get_level_display }}</span>
+            </div>
+            
+            <div class="d-flex gap-2">
+                <span class="badge bg-white text-dark px-3 py-2">{{ course.get_course_type_display }}</span>
+                <span class="badge bg-warning text-dark px-3 py-2">{{ course.get_level_display }}</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="padding-top: 0;">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8" data-aos="fade-up">
+                <div class="course-content-section">
+                    <h3><i class="fas fa-info"></i> Kurs haqida</h3>
+                    <div style="color: var(--gray); line-height: 1.8;">
+                        {{ course.description|linebreaks }}
+                    </div>
+                </div>
+                
+                <div class="course-content-section">
+                    <h3><i class="fas fa-list"></i> Kurs dasturi ({{ lessons.count }} ta dars)</h3>
+                    {% for lesson in lessons %}
+                    <div class="lesson-item">
+                        <div class="lesson-number">{{ forloop.counter }}</div>
+                        <div style="flex-grow: 1;">
+                            <div class="lesson-title">{{ lesson.title }}</div>
+                            <div class="lesson-duration"><i class="fas fa-clock me-1"></i> {{ lesson.duration }} daqiqa</div>
+                        </div>
+                        <i class="fas fa-play-circle text-primary fa-lg"></i>
+                    </div>
+                    {% empty %}
+                    <div class="text-center py-4 text-muted">
+                        <i class="fas fa-video fa-3x mb-3"></i>
+                        <p>Darslar tez orada qo'shiladi</p>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                {% if related_courses %}
+                <div class="course-content-section">
+                    <h3><i class="fas fa-th-large"></i> O'xshash kurslar</h3>
+                    <div class="row g-3">
+                        {% for related in related_courses %}
+                        <div class="col-md-4">
+                            <a href="{% url 'course_detail' related.slug %}" class="text-decoration-none">
+                                <div class="related-course">
+                                    {% if related.thumbnail %}
+                                    <img src="{{ related.thumbnail.url }}" class="w-100" alt="{{ related.title }}">
+                                    {% else %}
+                                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=300" class="w-100">
+                                    {% endif %}
+                                    <div class="related-course-body">
+                                        <div class="related-course-title">{{ related.title }}</div>
+                                        <div class="related-course-price">{{ related.price|floatformat:0 }} so'm</div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            
+            <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="course-sidebar">
+                    <div class="price-card">
+                        <div class="price-card-image">
+                            {% if course.thumbnail %}
+                            <img src="{{ course.thumbnail.url }}" alt="{{ course.title }}">
+                            {% else %}
+                            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500">
+                            {% endif %}
+                        </div>
+                        <div class="price-card-body">
+                            <div class="price-value">{{ course.price|floatformat:0 }} so'm</div>
+                            
+                            <ul class="price-features">
+                                <li><i class="fas fa-clock"></i><span>Davomiyligi: {{ course.duration }}</span></li>
+                                <li><i class="fas fa-signal"></i><span>Daraja: {{ course.get_level_display }}</span></li>
+                                <li><i class="fas fa-laptop"></i><span>Turi: {{ course.get_course_type_display }}</span></li>
+                                <li><i class="fas fa-book"></i><span>Darslar: {{ lessons.count }} ta</span></li>
+                                <li><i class="fas fa-certificate"></i><span>Sertifikat beriladi</span></li>
+                            </ul>
+                            
+                            <a href="{% url 'registration' %}?course={{ course.id }}" class="btn-primary-custom w-100 text-center d-block">
+                                <i class="fas fa-user-plus me-2"></i>Ro'yxatdan o'tish
+                            </a>
+                            
+                            <p class="text-center text-muted mt-3 mb-0" style="font-size: 0.9rem;">
+                                <i class="fas fa-shield-alt me-1"></i> Birinchi dars bepul
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

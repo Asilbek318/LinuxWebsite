@@ -1,0 +1,284 @@
+{% extends 'base.html' %}
+
+{% block title %}Biz haqimizda - Linux Training Center Fergana{% endblock %}
+
+{% block extra_css %}
+<style>
+    .about-header {
+        background: var(--gradient);
+        padding: 100px 0 60px;
+        position: relative;
+    }
+
+    .about-header::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .about-header h1 {
+        font-size: 3rem;
+        font-weight: 800;
+        color: white;
+        position: relative;
+    }
+
+    .about-card {
+        background: white;
+        border-radius: 24px;
+        padding: 50px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    }
+
+    .about-text {
+        font-size: 1.1rem;
+        line-height: 1.9;
+        color: var(--gray);
+    }
+
+    .mission-card {
+        background: var(--gradient);
+        border-radius: 24px;
+        padding: 50px;
+        color: white;
+        height: 100%;
+    }
+
+    .mission-card h3 {
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .mission-card p {
+        opacity: 0.9;
+        line-height: 1.8;
+    }
+
+    .stat-box {
+        text-align: center;
+        padding: 40px 30px;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+    }
+
+    .stat-box:hover {
+        transform: translateY(-10px);
+    }
+
+    .stat-icon {
+        width: 70px;
+        height: 70px;
+        background: var(--gradient);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 1.8rem;
+        color: white;
+    }
+
+    .stat-value {
+        font-size: 2.5rem;
+        font-weight: 800;
+        background: var(--gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .stat-label {
+        color: var(--gray);
+        font-size: 1rem;
+    }
+
+    .team-section {
+        background: #f8fafc;
+    }
+
+    .value-card {
+        background: white;
+        border-radius: 20px;
+        padding: 35px;
+        height: 100%;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        transition: all 0.3s ease;
+    }
+
+    .value-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    }
+
+    .value-icon {
+        width: 60px;
+        height: 60px;
+        background: rgba(99, 102, 241, 0.1);
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: var(--primary);
+        margin-bottom: 20px;
+    }
+
+    .value-card h4 {
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .value-card p {
+        color: var(--gray);
+        margin: 0;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="about-header">
+    <div class="container">
+        <nav class="breadcrumb-custom mb-3" data-aos="fade-down" style="position: relative;">
+            <a href="{% url 'home' %}" style="color: rgba(255,255,255,0.8); text-decoration: none;">Bosh sahifa</a>
+            <span class="mx-2 text-white-50">/</span>
+            <span class="text-white">Biz haqimizda</span>
+        </nav>
+        <h1 data-aos="fade-up">Biz haqimizda</h1>
+        <p data-aos="fade-up" class="text-white-50 position-relative" style="font-size: 1.2rem;">Zamonaviy IT ta'lim markazi</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-7" data-aos="fade-up">
+                <div class="about-card h-100">
+                    <h2 style="font-weight: 700; margin-bottom: 25px;">
+                        <span class="gradient-text">Linux Training center</span> haqida
+                    </h2>
+                    <div class="about-text">
+                        {% if settings and settings.about_text %}
+                        {{ settings.about_text|linebreaks }}
+                        {% else %}
+                        <p>Linux Ta'lim - bu zamonaviy IT texnologiyalarini o'rgatishga ixtisoslashgan ta'lim markazi. Biz 2025 yildan beri o'quvchilarga sifatli ta'lim berib kelmoqdamiz.</p>
+                        <p>Bizning maqsadimiz - har bir o'quvchiga professional IT mutaxassis bo'lishda yordam berish. Biz eng so'nggi texnologiyalarni, amaliy loyihalar va tajribali ustozlar bilan ta'lim beramiz.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5" data-aos="fade-up" data-aos-delay="100">
+                <div class="mission-card">
+                    <h3><i class="fas fa-bullseye me-2"></i> Bizning maqsad</h3>
+                    <p>O'zbekistonda IT sohasida yuqori malakali kadrlar tayyorlash va har bir o'quvchiga professional darajaga yetishishda yordam berish.</p>
+
+                    <h3 class="mt-4"><i class="fas fa-eye me-2"></i> Bizning qarash</h3>
+                    <p>O'zbekistonni IT sohasida yetakchi davlatga aylantirish va jahon bozoriga raqobatbardosh mutaxassislar tayyorlash.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics -->
+<section class="section" style="background: #f8fafc;">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="section-title">Raqamlarda <span class="gradient-text">natijalar</span></h2>
+        </div>
+
+        <div class="row g-4">
+            {% for stat in statistics %}
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}00">
+                <div class="stat-box">
+                    <div class="stat-icon">
+                        <i class="{{ stat.icon }}"></i>
+                    </div>
+                    <div class="stat-value">{{ stat.value }}</div>
+                    <div class="stat-label">{{ stat.title }}</div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-lg-3 col-md-6" data-aos="fade-up">
+                <div class="stat-box">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-value">100+</div>
+                    <div class="stat-label">O'quvchilar</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="stat-box">
+                    <div class="stat-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="stat-value">20+</div>
+                    <div class="stat-label">Kurslar</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="stat-box">
+                    <div class="stat-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                    <div class="stat-value">10+</div>
+                    <div class="stat-label">Ustozlar</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="stat-box">
+                    <div class="stat-icon"><i class="fas fa-briefcase"></i></div>
+                    <div class="stat-value">75%</div>
+                    <div class="stat-label">Ishga joylashish</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Values -->
+<section class="section">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="section-title">Bizning <span class="gradient-text">qadriyatlar</span></h2>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6" data-aos="fade-up">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h4>Sifat</h4>
+                    <p>Eng yuqori sifatli ta'lim va zamonaviy dasturlar</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h4>Qo'llab-quvvatlash</h4>
+                    <p>O'quvchilarga doimiy yordam va maslahat</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h4>Innovatsiya</h4>
+                    <p>Eng yangi texnologiyalar va usullar</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4>Jamoa</h4>
+                    <p>Professional va mehribon jamoa</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

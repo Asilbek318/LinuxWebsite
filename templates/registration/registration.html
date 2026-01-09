@@ -1,0 +1,294 @@
+{% extends 'base.html' %}
+
+{% block title %}Ro'yxatdan o'tish - Linux Ta'lim{% endblock %}
+
+{% block extra_css %}
+<style>
+    .registration-section {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 120px 0 60px;
+        position: relative;
+    }
+
+    .registration-section::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .registration-card {
+        background: white;
+        border-radius: 30px;
+        box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+        overflow: hidden;
+        position: relative;
+    }
+
+    .registration-left {
+        background: var(--gradient);
+        padding: 60px 40px;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .registration-left h2 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 20px;
+    }
+
+    .registration-left p {
+        font-size: 1.1rem;
+        opacity: 0.9;
+        margin-bottom: 30px;
+    }
+
+    .feature-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .feature-icon {
+        width: 50px;
+        height: 50px;
+        background: rgba(255,255,255,0.2);
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+        font-size: 1.2rem;
+    }
+
+    .feature-text h5 {
+        font-weight: 600;
+        margin-bottom: 3px;
+    }
+
+    .feature-text p {
+        font-size: 0.9rem;
+        margin: 0;
+        opacity: 0.8;
+    }
+
+    .registration-right {
+        padding: 60px 50px;
+    }
+
+    .registration-right h3 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: var(--dark);
+    }
+
+    .registration-right .subtitle {
+        color: var(--gray);
+        margin-bottom: 30px;
+    }
+
+    .form-floating {
+        margin-bottom: 20px;
+    }
+
+    .form-floating .form-control {
+        border: 2px solid #e2e8f0;
+        border-radius: 15px;
+        padding: 20px;
+        height: auto;
+        font-size: 1rem;
+    }
+
+    .form-floating .form-select {
+        border: 2px solid #e2e8f0;
+        border-radius: 15px;
+        padding-top: 38px;
+        padding-bottom: 12px;
+        padding-left: 20px;
+        padding-right: 40px;
+        height: auto;
+        font-size: 1rem;
+    }
+
+    .form-floating .form-control:focus,
+    .form-floating .form-select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+    }
+
+    .form-floating label {
+        padding: 20px;
+        color: var(--gray);
+    }
+
+    .input-icon {
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--gray);
+    }
+
+    .btn-submit {
+        background: var(--gradient);
+        border: none;
+        color: white;
+        padding: 18px 40px;
+        border-radius: 15px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        width: 100%;
+        transition: all 0.3s ease;
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+    }
+
+    .form-check {
+        margin-top: 20px;
+    }
+
+    .form-check-input:checked {
+        background-color: var(--primary);
+        border-color: var(--primary);
+    }
+
+    @media (max-width: 991px) {
+        .registration-left {
+            padding: 40px 30px;
+        }
+        .registration-left h2 {
+            font-size: 2rem;
+        }
+        .registration-right {
+            padding: 40px 30px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="registration-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="registration-card" data-aos="fade-up">
+                    <div class="row g-0">
+                        <!-- Left Side -->
+                        <div class="col-lg-5 d-none d-lg-block">
+                            <div class="registration-left h-100">
+                                <h2>Kelajagingizni biz bilan quring!</h2>
+                                <p>Ro'yxatdan o'ting va professional IT mutaxassis bo'lish yo'lini boshlang.</p>
+
+                                <div class="feature-item">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-chalkboard-teacher"></i>
+                                    </div>
+                                    <div class="feature-text">
+                                        <h5>Professional ustozlar</h5>
+                                        <p>Tajribali IT mutaxassislar</p>
+                                    </div>
+                                </div>
+
+                                <div class="feature-item">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-certificate"></i>
+                                    </div>
+                                    <div class="feature-text">
+                                        <h5>Sertifikat</h5>
+                                        <p>Rasmiy sertifikat beriladi</p>
+                                    </div>
+                                </div>
+
+                                <div class="feature-item">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-briefcase"></i>
+                                    </div>
+                                    <div class="feature-text">
+                                        <h5>Ishga joylashish</h5>
+                                        <p>95% bitiruvchilar ishga joylashgan</p>
+                                    </div>
+                                </div>
+
+                                <div class="feature-item">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-gift"></i>
+                                    </div>
+                                    <div class="feature-text">
+                                        <h5>Birinchi dars bepul</h5>
+                                        <p>Sinab ko'ring, keyin qaror qiling</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Side - Form -->
+                        <div class="col-lg-7">
+                            <div class="registration-right">
+                                <h3>Ro'yxatdan o'tish</h3>
+                                <p class="subtitle">Ma'lumotlaringizni kiriting</p>
+
+                                <form method="POST">
+                                    {% csrf_token %}
+
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="full_name" name="full_name" placeholder="Ismingiz" required>
+                                        <label for="full_name"><i class="fas fa-user me-2"></i>To'liq ismingiz</label>
+                                    </div>
+
+                                    <div class="form-floating">
+                                        <input type="tel" class="form-control" id="phone" name="phone" placeholder="Telefon" required>
+                                        <label for="phone"><i class="fas fa-phone me-2"></i>Telefon raqamingiz</label>
+                                    </div>
+
+                                    <div class="form-floating">
+                                        <select class="form-select" id="course" name="course" required>
+                                            <option value="">Kursni tanlang</option>
+                                            {% for course in courses %}
+                                            <option value="{{ course.id }}">{{ course.title }} - {{ course.price|floatformat:0 }} so'm</option>
+                                            {% endfor %}
+                                        </select>
+                                        <label for="course"><i class="fas fa-graduation-cap me-2"></i>Kurs</label>
+                                    </div>
+
+                                    <div class="form-floating">
+                                        <select class="form-select" id="branch" name="branch">
+                                            <option value="">Online o'qiyman</option>
+                                            {% for branch in branches %}
+                                            <option value="{{ branch.id }}">{{ branch.name }}</option>
+                                            {% endfor %}
+                                        </select>
+                                        <label for="branch"><i class="fas fa-building me-2"></i>Filial</label>
+                                    </div>
+
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="agree" required>
+                                        <label class="form-check-label" for="agree">
+                                            <a href="#" class="text-primary">Foydalanish shartlari</a> bilan tanishdim
+                                        </label>
+                                    </div>
+
+                                    <button type="submit" class="btn-submit mt-4">
+                                        <i class="fas fa-paper-plane me-2"></i>Yuborish
+                                    </button>
+                                </form>
+
+                                <p class="text-center text-muted mt-4" style="font-size: 0.9rem;">
+                                    <i class="fas fa-lock me-1"></i> Ma'lumotlaringiz xavfsiz saqlanadi
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

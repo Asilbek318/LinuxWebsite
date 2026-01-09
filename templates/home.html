@@ -1,0 +1,613 @@
+{% extends 'base.html' %}
+
+{% block title %}Bosh sahifa - Linux Training Center{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* ============ HERO SECTION ============ */
+    .hero {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 100%);
+        position: relative;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background:
+            radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+            radial-gradient(circle at 80% 50%, rgba(14, 165, 233, 0.15) 0%, transparent 50%);
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 20px;
+        line-height: 1.2;
+    }
+
+    .hero-title-word {
+        display: inline-block;
+        transition: all 0.3s ease;
+        cursor: default;
+    }
+
+    .hero-title-word:hover {
+        transform: translateY(-5px) scale(1.05);
+        text-shadow: 0 10px 30px rgba(99, 102, 241, 0.5);
+    }
+
+    .glow-text:hover {
+        text-shadow:
+            0 0 10px rgba(99, 102, 241, 0.8),
+            0 0 20px rgba(99, 102, 241, 0.6),
+            0 0 30px rgba(99, 102, 241, 0.4);
+    }
+
+    .hover-underline {
+        position: relative;
+        display: inline-block;
+    }
+
+    .hover-underline::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 4px;
+        background: var(--gradient);
+        border-radius: 2px;
+        transition: width 0.4s ease;
+    }
+
+    .hover-underline:hover::after {
+        width: 100%;
+    }
+
+    .hero-highlight {
+        background: var(--gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        display: inline-block;
+        transition: all 0.3s ease;
+    }
+
+    .hero-highlight:hover {
+        transform: scale(1.05);
+        filter: brightness(1.2);
+    }
+
+    .wave-text span {
+        display: inline-block;
+        transition: transform 0.3s ease;
+    }
+
+    .wave-text:hover span:nth-child(1) { transform: translateY(-10px); transition-delay: 0s; }
+    .wave-text:hover span:nth-child(2) { transform: translateY(-10px); transition-delay: 0.03s; }
+    .wave-text:hover span:nth-child(3) { transform: translateY(-10px); transition-delay: 0.06s; }
+    .wave-text:hover span:nth-child(4) { transform: translateY(-10px); transition-delay: 0.09s; }
+    .wave-text:hover span:nth-child(5) { transform: translateY(-10px); transition-delay: 0.12s; }
+    .wave-text:hover span:nth-child(6) { transform: translateY(-10px); transition-delay: 0.15s; }
+    .wave-text:hover span:nth-child(7) { transform: translateY(-10px); transition-delay: 0.18s; }
+    .wave-text:hover span:nth-child(8) { transform: translateY(-10px); transition-delay: 0.21s; }
+    .wave-text:hover span:nth-child(9) { transform: translateY(-10px); transition-delay: 0.24s; }
+    .wave-text:hover span:nth-child(10) { transform: translateY(-10px); transition-delay: 0.27s; }
+    .wave-text:hover span:nth-child(11) { transform: translateY(-10px); transition-delay: 0.30s; }
+    .wave-text:hover span:nth-child(12) { transform: translateY(-10px); transition-delay: 0.33s; }
+    .wave-text:hover span:nth-child(13) { transform: translateY(-10px); transition-delay: 0.36s; }
+    .wave-text:hover span:nth-child(14) { transform: translateY(-10px); transition-delay: 0.39s; }
+
+    .hero p {
+        font-size: 1.25rem;
+        color: rgba(255,255,255,0.7);
+        margin-bottom: 30px;
+    }
+
+    .hero-stats {
+        display: flex;
+        gap: 40px;
+        margin-top: 40px;
+    }
+
+    .hero-stat h3 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        background: var(--gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 5px;
+    }
+
+    .hero-stat p {
+        font-size: 0.9rem;
+        color: rgba(255,255,255,0.6);
+        margin: 0;
+    }
+
+    .hero-image img {
+        max-width: 100%;
+        border-radius: 20px;
+        box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+    }
+
+    /* ============ STATISTICS ============ */
+    .stats-section {
+        margin-top: -80px;
+        position: relative;
+        z-index: 10;
+    }
+
+    .stats-card {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    }
+
+    .stat-item {
+        text-align: center;
+        padding: 20px;
+    }
+
+    .stat-icon {
+        width: 70px;
+        height: 70px;
+        background: var(--gradient);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 1.8rem;
+        color: white;
+    }
+
+    .stat-value {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--dark);
+        margin-bottom: 5px;
+    }
+
+    .stat-label {
+        color: var(--gray);
+        font-size: 1rem;
+    }
+
+    /* ============ COURSES ============ */
+    .course-card {
+        background: white;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        transition: all 0.4s ease;
+        height: 100%;
+    }
+
+    .course-card:hover {
+        transform: translateY(-15px);
+        box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+    }
+
+    .course-image {
+        position: relative;
+        overflow: hidden;
+        height: 200px;
+    }
+
+    .course-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .course-card:hover .course-image img {
+        transform: scale(1.1);
+    }
+
+    .course-badge {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        background: var(--gradient);
+        color: white;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    .course-content {
+        padding: 25px;
+    }
+
+    .course-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: var(--dark);
+    }
+
+    .course-desc {
+        color: var(--gray);
+        font-size: 0.95rem;
+        margin-bottom: 20px;
+    }
+
+    .course-meta {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 20px;
+        color: var(--gray);
+        font-size: 0.9rem;
+    }
+
+    .course-meta i {
+        color: var(--primary);
+        margin-right: 5px;
+    }
+
+    .course-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 20px;
+        border-top: 1px solid #f1f5f9;
+    }
+
+    .course-price {
+        font-size: 1.5rem;
+        font-weight: 800;
+        background: var(--gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    /* ============ TESTIMONIALS ============ */
+    .testimonial-card {
+        background: white;
+        border-radius: 24px;
+        padding: 40px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        position: relative;
+        height: 100%;
+    }
+
+    .testimonial-card::before {
+        content: '"';
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        font-size: 8rem;
+        color: var(--primary);
+        opacity: 0.1;
+        font-family: Georgia, serif;
+    }
+
+    .testimonial-avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid white;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .testimonial-content {
+        font-size: 1.1rem;
+        color: var(--gray);
+        line-height: 1.8;
+        margin: 25px 0;
+    }
+
+    .testimonial-author {
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 5px;
+    }
+
+    .testimonial-role {
+        color: var(--primary);
+        font-size: 0.9rem;
+    }
+
+    .testimonial-stars {
+        color: #fbbf24;
+        margin-bottom: 15px;
+    }
+
+    /* ============ CTA SECTION ============ */
+    .cta-section {
+        background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 100%);
+        padding: 100px 0;
+        position: relative;
+    }
+
+    .cta-content {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+    }
+
+    .cta-title {
+        font-size: 3rem;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 20px;
+    }
+
+    .cta-text {
+        font-size: 1.2rem;
+        color: rgba(255,255,255,0.7);
+        margin-bottom: 40px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .btn-cta {
+        background: var(--gradient);
+        color: white;
+        padding: 18px 40px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+        box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+    }
+
+    .btn-cta:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(99, 102, 241, 0.5);
+        color: white;
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 991px) {
+        .hero h1 { font-size: 2.5rem; }
+        .hero-stats { justify-content: center; }
+        .cta-title { font-size: 2rem; }
+    }
+
+    @media (max-width: 768px) {
+        .hero { padding-top: 120px; padding-bottom: 60px; }
+        .hero h1 { font-size: 2rem; }
+        .hero-stats { flex-wrap: wrap; gap: 20px; }
+        .stat-value { font-size: 2rem; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="hero-content">
+                    <div class="mb-4">
+                        <span class="badge-custom badge-primary">
+
+                        </span>
+                    </div>
+
+                    <h1>
+                        <span class="hero-title-word hover-underline glow-text">IT</span>
+                        <span class="hero-title-word hover-underline glow-text">sohasida</span>
+                        <br>
+                        <span class="hero-highlight wave-text">
+                            <span>k</span><span>e</span><span>l</span><span>a</span><span>j</span><span>a</span><span>g</span><span>i</span><span>n</span><span>g</span><span>i</span><span>z</span><span>n</span><span>i</span>
+                        </span>
+                        <br>
+                        <span class="hero-title-word hover-underline glow-text">biz</span>
+                        <span class="hero-title-word hover-underline glow-text">bilan</span>
+                        <span class="hero-title-word hover-underline glow-text">quring!</span>
+                    </h1>
+                    <p>Linux, Python, DevOps va boshqa zamonaviy texnologiyalarni professional ustozlar bilan o'rganing.</p>
+
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="{% url 'course_list' %}" class="btn-outline-custom" style="border-color: rgba(255,255,255,0.3); color: white;">
+                            <i class="fas fa-rocket me-2"></i>Kurslarni ko'rish
+                        </a>
+                        <a href="{% url 'registration' %}" class="btn-outline-custom" style="border-color: rgba(255,255,255,0.3); color: white;">
+                            <i class="fas fa-play me-2"></i>Boshlash
+                        </a>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <h3>100+</h3>
+                            <p>O'quvchilar</p>
+                        </div>
+                        <div class="hero-stat">
+                            <h3>8+</h3>
+                            <p>Kurslar</p>
+                        </div>
+                        <div class="hero-stat">
+                            <h3>75%</h3>
+                            <p>Ishga joylashish</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 d-none d-lg-block" data-aos="fade-left">
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=400&fit=crop" alt="IT Training">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-card" data-aos="fade-up">
+            <div class="row">
+                {% for stat in statistics %}
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="{{ stat.icon }}"></i>
+                        </div>
+                        <div class="stat-value">{{ stat.value }}</div>
+                        <div class="stat-label">{{ stat.title }}</div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fas fa-users"></i></div>
+                        <div class="stat-value">100+</div>
+                        <div class="stat-label">O'quvchilar</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <div class="stat-value">8+</div>
+                        <div class="stat-label">Kurslar</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                        <div class="stat-value">5+</div>
+                        <div class="stat-label">Ustozlar</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fas fa-building"></i></div>
+                        <div class="stat-value">2</div>
+                        <div class="stat-label">Filiallar</div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Courses Section -->
+<section class="section">
+    <div class="container">
+        <div class="text-center" data-aos="fade-up">
+            <h2 class="section-title">Bizning <span class="gradient-text">Kurslar</span></h2>
+            <p class="section-subtitle">Eng so'nggi texnologiyalarni professional ustozlar bilan o'rganing</p>
+        </div>
+
+        <div class="row g-4">
+            {% for course in courses %}
+            <div class="col-lg-4 col-md-6" data-aos="fade-up">
+                <div class="course-card">
+                    <div class="course-image">
+                        {% if course.thumbnail %}
+                        <img src="{{ course.thumbnail.url }}" alt="{{ course.title }}">
+                        {% else %}
+                        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500" alt="{{ course.title }}">
+                        {% endif %}
+                        <span class="course-badge">{{ course.category.name }}</span>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">{{ course.title }}</h3>
+                        <p class="course-desc">{{ course.description|truncatewords:15 }}</p>
+                        <div class="course-meta">
+                            <span><i class="fas fa-clock"></i> {{ course.duration }}</span>
+                            <span><i class="fas fa-signal"></i> {{ course.get_level_display }}</span>
+                        </div>
+                        <div class="course-footer">
+                            <span class="course-price">{{ course.price|floatformat:0 }} so'm</span>
+                            <a href="{% url 'course_detail' course.slug %}" class="btn-primary-custom" style="padding: 10px 20px; font-size: 0.9rem;">
+                                Batafsil <i class="fas fa-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="text-center py-5">
+                    <i class="fas fa-graduation-cap fa-4x text-muted mb-3"></i>
+                    <h4>Kurslar tez orada qo'shiladi</h4>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+{% if testimonials %}
+<section class="section" style="background: #f1f5f9;">
+    <div class="container">
+        <div class="text-center" data-aos="fade-up">
+            <h2 class="section-title">O'quvchilarimiz <span class="gradient-text">fikrlari</span></h2>
+            <p class="section-subtitle">Bizning bitiruvchilarimiz tajribalarini o'qing</p>
+        </div>
+
+        <div class="row g-4">
+            {% for testimonial in testimonials %}
+            <div class="col-lg-4 col-md-6" data-aos="fade-up">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-content">"{{ testimonial.content }}"</p>
+                    <div class="d-flex align-items-center">
+                        {% if testimonial.avatar %}
+                        <img src="{{ testimonial.avatar.url }}" alt="{{ testimonial.name }}" class="testimonial-avatar me-3">
+                        {% else %}
+                        <div class="testimonial-avatar me-3 d-flex align-items-center justify-content-center" style="background: var(--gradient); color: white; font-size: 1.5rem; font-weight: 700;">
+                            {{ testimonial.name|slice:":1" }}
+                        </div>
+                        {% endif %}
+                        <div>
+                            <div class="testimonial-author">{{ testimonial.name }}</div>
+                            <div class="testimonial-role">{{ testimonial.role }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content" data-aos="zoom-in">
+            <h2 class="cta-title">Kelajagingizni bugunoq boshlang!</h2>
+            <p class="cta-text">IT sohasida professional bo'lish uchun bizning kurslarimizga yoziling. Birinchi dars bepul!</p>
+            <a href="{% url 'registration' %}" class="btn-cta">
+                <i class="fas fa-rocket me-2"></i>Hoziroq ro'yxatdan o'ting
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
